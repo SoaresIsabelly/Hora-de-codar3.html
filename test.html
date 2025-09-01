@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Divisão Segura 🧮</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding-top: 50px;
+    }
+    input {
+      font-size: 18px;
+      margin: 10px;
+      padding: 5px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔢 Divisão com Validação 🔢</h1>
+  <p>Informe dois números. O segundo deve ser maior que zero!</p>
+
+  <input type="number" id="valor1" placeholder="Primeiro valor">
+  <input type="number" id="valor2" placeholder="Segundo valor (maior que 0)">
+  <br>
+  <button onclick="calcular()">Calcular</button>
+
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    function calcular() {
+      const v1 = parseFloat(document.getElementById("valor1").value);
+      let v2 = parseFloat(document.getElementById("valor2").value);
+      const resultado = document.getElementById("resultado");
+
+      if (isNaN(v1)) {
+        resultado.innerHTML = "⚠️ Por favor, insira o primeiro valor corretamente.";
+        return;
+      }
+
+      while (isNaN(v2) || v2 <= 0) {
+        v2 = parseFloat(prompt("🚫 O segundo valor deve ser MAIOR que zero. Tente novamente:"));
+      }
+
+      const divisao = v1 / v2;
+      resultado.innerHTML = `✅ Resultado da divisão: ${v1} ÷ ${v2} = <strong>${divisao.toFixed(2)}</strong>`;
+    }
+  </script>
+</body>
+</html>

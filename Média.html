@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Média Aritmética</title>
+</head>
+<body>
+    <h2>Calcular média entre dois números</h2>
+    <label>Primeiro número (menor):</label>
+    <input type="number" id="inicio"><br><br>
+
+    <label>Segundo número (maior):</label>
+    <input type="number" id="fim"><br><br>
+
+    <button onclick="calcularMedia()">Calcular Média</button>
+    <p id="resultado"></p>
+
+    <script>
+        function calcularMedia() {
+            let inicio = parseInt(document.getElementById("inicio").value);
+            let fim = parseInt(document.getElementById("fim").value);
+
+            if (inicio >= fim) {
+                document.getElementById("resultado").innerText = 
+                    "O primeiro número deve ser menor que o segundo.";
+                return;
+            }
+
+            let soma = 0;
+            let contador = 0;
+
+            for (let i = inicio; i <= fim; i++) {
+                soma += i;
+                contador++;
+            }
+
+            let media = soma / contador;
+            document.getElementById("resultado").innerText = 
+                "A média aritmética entre " + inicio + " e " + fim + " é: " + media;
+        }
+    </script>
+</body>
+</html>

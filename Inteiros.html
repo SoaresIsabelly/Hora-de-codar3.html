@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>10 Números após 100</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      text-align: center;
+      padding: 40px;
+      color: #333;
+    }
+    h1 { color: #222; }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🔢 Os 10 primeiros números inteiros após 100</h1>
+  <div class="card">
+    <button onclick="mostrarNumeros()">Mostrar Números</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function mostrarNumeros() {
+      let numeros = "";
+      for (let i = 101; i <= 110; i++) {
+        numeros += i + " ";
+      }
+      document.getElementById("resultado").innerHTML = "✅ " + numeros;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de Valores</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      width: 450px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    input {
+      margin: 5px;
+      padding: 8px;
+      width: 80px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 15px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 Contagem de Valores</h1>
+  <div class="card">
+    <p>Digite 10 valores:</p>
+    <div id="inputs">
+      <input type="number" id="v1">
+      <input type="number" id="v2">
+      <input type="number" id="v3">
+      <input type="number" id="v4">
+      <input type="number" id="v5"><br>
+      <input type="number" id="v6">
+      <input type="number" id="v7">
+      <input type="number" id="v8">
+      <input type="number" id="v9">
+      <input type="number" id="v10">
+    </div>
+    <button onclick="contarValores()">Ver Resultado</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function contarValores() {
+      let dentro = 0, fora = 0;
+
+      for (let i = 1; i <= 10; i++) {
+        let valor = parseInt(document.getElementById("v" + i).value);
+        if (!isNaN(valor)) {
+          if (valor >= 24 && valor <= 42) {
+            dentro++;
+          } else {
+            fora++;
+          }
+        }
+      }
+
+      document.getElementById("resultado").innerHTML =
+        `✅ Valores dentro do intervalo [24,42]: <b>${dentro}</b> <br>
+         ❌ Valores fora do intervalo: <b>${fora}</b>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Bomba Relógio 💣</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #0f0;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      transition: background-color 0.5s, color 0.5s;
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    #contador {
+      font-size: 80px;
+      margin: 30px 0;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      background-color: crimson;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .explosao {
+      animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0px, 0px); }
+      25% { transform: translate(5px, -5px); }
+      50% { transform: translate(-5px, 5px); }
+      75% { transform: translate(5px, 5px); }
+      100% { transform: translate(-5px, -5px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💣 Bomba Relógio 💣</h1>
+  <div id="contador">Pronto para explodir?</div>
+  <button onclick="iniciarBomba()">Iniciar Contagem</button>
+
+  <audio id="beep" src="https://www.soundjay.com/button/beep-07.wav" preload="auto"></audio>
+  <audio id="boom" src="https://www.soundjay.com/explosion/explosion-01.wav" preload="auto"></audio>
+
+  <script>
+    let tempo = 30;
+    let intervalo;
+
+    function iniciarBomba() {
+      document.body.style.backgroundColor = "#000";
+      document.body.style.color = "#0f0";
+      document.getElementById("contador").textContent = tempo;
+      document.querySelector("button").disabled = true;
+
+      intervalo = setInterval(() => {
+        document.getElementById("beep").play();
+        document.getElementById("contador").textContent = tempo;
+
+        if (tempo === 0) {
+          clearInterval(intervalo);
+          document.getElementById("boom").play();
+          document.getElementById("contador").textContent = "💥 EXPLOSÃO 💥";
+          document.body.classList.add("explosao");
+          document.body.style.backgroundColor = "red";
+          document.body.style.color = "yellow";
+        }
+
+        tempo--;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

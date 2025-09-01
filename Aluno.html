@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Média do Aluno</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      text-align: center;
+      padding: 40px;
+      color: #333;
+    }
+    h1 {
+      color: #222;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      width: 80%;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #6a11cb;
+      background: linear-gradient(to right, #2575fc, #6a11cb);
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #aprovados {
+      margin-top: 20px;
+      font-size: 16px;
+      color: green;
+      font-weight: bold;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎓 Calculadora de Média 🎉</h1>
+  <div class="card">
+    <p>Digite as duas notas do aluno:</p>
+    <input type="number" id="nota1" placeholder="Nota 1" step="0.1" min="0" max="10"><br>
+    <input type="number" id="nota2" placeholder="Nota 2" step="0.1" min="0" max="10"><br>
+    <button onclick="calcularMedia()">Calcular Média</button>
+    <div id="resultado"></div>
+    <div id="pergunta" style="display:none; margin-top:15px;">
+      <p>Calcular a média de outro aluno?</p>
+      <button onclick="novoAluno()">Sim</button>
+      <button onclick="finalizar()">Não</button>
+    </div>
+    <div id="aprovados"></div>
+  </div>
+
+  <script>
+    let aprovados = 0;
+
+    function calcularMedia() {
+      let nota1 = parseFloat(document.getElementById("nota1").value);
+      let nota2 = parseFloat(document.getElementById("nota2").value);
+
+      if (isNaN(nota1) || isNaN(nota2)) {
+        alert("Por favor, insira as duas notas!");
+        return;
+      }
+
+      let media = (nota1 + nota2) / 2;
+      let resultado = document.getElementById("resultado");
+
+      if (media >= 9.5) {
+        resultado.innerHTML = `Média: ${media.toFixed(2)} ✅ <br> <span style="color:green;">Aluno aprovado! 🥳</span>`;
+        aprovados++;
+      } else {
+        resultado.innerHTML = `Média: ${media.toFixed(2)} ❌ <br> <span style="color:red;">Aluno reprovado! 😢</span>`;
+      }
+
+      document.getElementById("pergunta").style.display = "block";
+    }
+
+    function novoAluno() {
+      document.getElementById("nota1").value = "";
+      document.getElementById("nota2").value = "";
+      document.getElementById("resultado").innerHTML = "";
+      document.getElementById("pergunta").style.display = "none";
+    }
+
+    function finalizar() {
+      document.getElementById("pergunta").style.display = "none";
+      document.getElementById("resultado").innerHTML = "";
+      document.getElementById("aprovados").innerHTML = `🎉 Quantidade de alunos aprovados: <b>${aprovados}</b>`;
+    }
+  </script>
+</body>
+</html>

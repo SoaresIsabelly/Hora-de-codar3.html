@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de 1 até N</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #89f7fe, #66a6ff);
+      text-align: center;
+      padding: 40px;
+      color: #333;
+    }
+    h1 {
+      color: #222;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 30px;
+      width: 400px;
+      margin: auto;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 100px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+    button {
+      margin-top: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      word-wrap: break-word;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🔢 Contador até N</h1>
+  <div class="card">
+    <p>Digite um valor N (maior que zero):</p>
+    <input type="number" id="numero" min="1" placeholder="Ex: 10">
+    <br>
+    <button onclick="contar()">Mostrar Números</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function contar() {
+      let n = parseInt(document.getElementById("numero").value);
+      let resultado = document.getElementById("resultado");
+
+      if (isNaN(n) || n <= 0) {
+        alert("⚠️ Por favor, digite um número válido maior que zero!");
+        return;
+      }
+
+      let numeros = "";
+      for (let i = 1; i <= n; i++) {
+        numeros += i + " ";
+      }
+
+      resultado.innerHTML = `✅ Números de 1 até ${n}: <br><br> ${numeros}`;
+    }
+  </script>
+</body>
+</html>
